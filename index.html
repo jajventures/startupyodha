@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#0b1220"/>
-  <title>Startupyodha 🇮🇳</title>
-  <link rel="manifest" href="manifest.json"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Startupyodha V5 🇮🇳 (Idle Founder)</title>
+  <link rel="manifest" href="manifest.json" />
 
   <style>
     :root{
       --bg:#0b1220;
       --card:#121b2e;
-      --text:#e8eefc;
+      --card2:#0f1730;
+      --text:#eaf1ff;
       --muted:#aab7d6;
       --good:#33d17a;
       --warn:#ffb020;
@@ -25,21 +26,21 @@
     body{
       margin:0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
-      background: radial-gradient(1200px 500px at 20% 0%, rgba(110,168,255,0.18), transparent),
-                  radial-gradient(800px 400px at 90% 10%, rgba(168,139,255,0.16), transparent),
-                  var(--bg);
       color:var(--text);
+      background:
+        radial-gradient(1100px 520px at 20% 0%, rgba(110,168,255,0.18), transparent),
+        radial-gradient(900px 420px at 90% 10%, rgba(168,139,255,0.16), transparent),
+        var(--bg);
       min-height:100vh;
       display:flex;
-      align-items:center;
       justify-content:center;
-      padding:16px;
+      padding:14px;
     }
     .app{
-      width:min(720px, 100%);
+      width:min(980px,100%);
       border-radius:24px;
       overflow:hidden;
-      box-shadow: var(--shadow);
+      box-shadow:var(--shadow);
       border:1px solid rgba(255,255,255,0.08);
       background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
     }
@@ -52,10 +53,10 @@
       background: rgba(0,0,0,0.18);
       border-bottom:1px solid rgba(255,255,255,0.08);
     }
-    .brandTitle{display:flex;flex-direction:column;gap:4px;min-width:190px;}
+    .brandTitle{display:flex;flex-direction:column;gap:4px;min-width:250px;}
     .brandTitle h1{margin:0;font-size:18px;}
     .brandTitle p{margin:0;color:var(--muted);font-size:12px;line-height:1.3;}
-    .chipRow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
     .chip{
       padding:8px 10px;border-radius:999px;
       background: rgba(255,255,255,0.06);
@@ -64,8 +65,15 @@
       display:flex;align-items:center;gap:6px;
       user-select:none;
     }
-    .chip small{color:var(--muted);font-weight:900;}
+    .chip small{color:var(--muted);font-weight:1000;}
     .content{padding:14px;display:grid;gap:12px;}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:12px;
+    }
+    @media (max-width: 950px){ .grid{grid-template-columns:1fr;} }
+
     .card{
       background: rgba(18,27,46,0.92);
       border:1px solid rgba(255,255,255,0.08);
@@ -73,13 +81,9 @@
       padding:14px;
       box-shadow: 0 10px 20px rgba(0,0,0,0.25);
     }
-    .grid2{
-      display:grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap:12px;
+    .sectionTitle{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;
     }
-    @media (max-width: 720px){ .grid2{ grid-template-columns: 1fr; } }
-    .sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
     .sectionTitle h2{margin:0;font-size:15px;}
     .pill{
       font-size:12px;padding:6px 10px;border-radius:999px;
@@ -87,60 +91,67 @@
       color:var(--muted);
       background: rgba(255,255,255,0.04);
       white-space:nowrap;
-      font-weight:900;
+      font-weight:1000;
     }
     .muted{color:var(--muted);font-size:12px;line-height:1.4;}
     .bar{width:100%;height:10px;border-radius:999px;background: rgba(255,255,255,0.08);overflow:hidden;border:1px solid rgba(255,255,255,0.10);}
-    .barFill{height:100%;width:0%;background: linear-gradient(90deg, var(--accent), var(--accent2));border-radius:999px;transition: width 400ms ease;}
-    .miniRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    .barFill{height:100%;width:0%;background: linear-gradient(90deg, var(--accent), var(--accent2));border-radius:999px;transition: width 300ms ease;}
+    .twoCols{display:grid;grid-template-columns: 1fr 1fr;gap:10px;}
+    @media (max-width: 560px){ .twoCols{grid-template-columns:1fr;} }
+
     .mini{
-      flex:1;min-width:160px;
       background: rgba(255,255,255,0.04);
       border:1px solid rgba(255,255,255,0.08);
       border-radius: 18px;
       padding:12px;
     }
-    .mini h3{margin:0 0 6px 0;font-size:12px;color:var(--muted);font-weight:900;}
+    .mini h3{margin:0 0 6px 0;font-size:12px;color:var(--muted);font-weight:1000;}
     .bigNum{font-weight:1000;font-size:16px;}
-    .smallNum{color:var(--muted);font-weight:900;font-size:12px;}
-    .btnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+    .smallNum{color:var(--muted);font-weight:1000;font-size:12px;}
+
+    .btnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
     .btn{
       flex:1;padding:12px;border-radius:16px;
       border:1px solid rgba(255,255,255,0.12);
       background: rgba(255,255,255,0.06);
       color:var(--text);font-weight:1000;cursor:pointer;
+      user-select:none;
     }
     .btn.primary{background: linear-gradient(90deg, rgba(110,168,255,0.35), rgba(168,139,255,0.35));border-color: rgba(110,168,255,0.35);}
-    .btn.install{background: rgba(51,209,122,0.12);border-color: rgba(51,209,122,0.22);}
-    .btn.danger{background: rgba(255,92,122,0.12);border-color: rgba(255,92,122,0.22);}
-    .choices{display:grid;gap:10px;margin-top:10px;}
-    button.choice{
-      width:100%;text-align:left;padding:12px;border-radius:16px;
-      border:1px solid rgba(255,255,255,0.12);
+    .btn.good{background: rgba(51,209,122,0.14); border-color: rgba(51,209,122,0.26);}
+    .btn.warn{background: rgba(255,176,32,0.14); border-color: rgba(255,176,32,0.28);}
+    .btn.bad{background: rgba(255,92,122,0.14); border-color: rgba(255,92,122,0.26);}
+    .btn:disabled{opacity:0.5;cursor:not-allowed;}
+
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+    .tab{
+      padding:10px 12px;border-radius:999px;
       background: rgba(255,255,255,0.05);
-      color:var(--text);cursor:pointer;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      border:1px solid rgba(255,255,255,0.10);
+      color:var(--muted);font-weight:1000;font-size:12px;
+      cursor:pointer;
     }
-    .choiceTitle{font-weight:1000;font-size:14px;margin-bottom:4px;}
-    .choiceMeta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;}
-    .tag{padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.10);background: rgba(0,0,0,0.18);}
-    .tag.good{ border-color: rgba(51,209,122,0.4); color: rgba(51,209,122,0.95);}
-    .tag.warn{ border-color: rgba(255,176,32,0.45); color: rgba(255,176,32,0.95);}
-    .tag.bad{ border-color: rgba(255,92,122,0.45); color: rgba(255,92,122,0.95);}
+    .tab.active{
+      color:var(--text);
+      border-color: rgba(110,168,255,0.35);
+      background: rgba(110,168,255,0.12);
+    }
+
     .log{
       margin-top:10px;padding:12px;border-radius:16px;
       border:1px dashed rgba(255,255,255,0.14);
       background: rgba(0,0,0,0.18);
-      font-size:13px;line-height:1.45;min-height:70px;
+      font-size:13px;line-height:1.45;min-height:82px;
       white-space:pre-line;
     }
-    .achievements{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
     .badge{
       font-size:12px;padding:8px 10px;border-radius:999px;
       border:1px solid rgba(255,255,255,0.10);
       background: rgba(255,255,255,0.05);
-      color: var(--text);font-weight:900;
+      color: var(--text);font-weight:1000;
     }
+
     .mapWrap{
       background: rgba(0,0,0,0.12);
       border:1px solid rgba(255,255,255,0.08);
@@ -150,7 +161,7 @@
     }
     .mapInfo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
     .mapInfo b{font-weight:1000;}
-    .mapHint{color:var(--muted);font-size:12px;font-weight:900;}
+    .mapHint{color:var(--muted);font-size:12px;font-weight:1000;}
     svg{width:100%;height:auto;display:block;}
     .state{
       fill: rgba(255,255,255,0.06);
@@ -163,14 +174,37 @@
     .state.unlocked{ fill: rgba(51,209,122,0.18); stroke: rgba(51,209,122,0.35); }
     .state.locked{ opacity:0.50; }
     .state.active{ fill: rgba(168,139,255,0.22); stroke: rgba(168,139,255,0.4); }
-    .invGrid{display:grid;grid-template-columns: 1fr 1fr;gap:10px;margin-top:10px;}
-    .invBox{
-      padding:10px;border-radius:16px;
-      border:1px solid rgba(255,255,255,0.10);
-      background: rgba(255,255,255,0.04);
-      font-size:13px;
+
+    .modalBg{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,0.6);
+      display:none; align-items:center; justify-content:center;
+      padding:16px;
+      z-index: 99;
     }
-    .invBox b{display:block;color:var(--muted);font-size:12px;margin-bottom:4px;font-weight:1000;}
+    .modal{
+      width:min(560px,100%);
+      background: rgba(18,27,46,0.98);
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius: 18px;
+      padding:14px;
+      box-shadow: var(--shadow);
+    }
+    .modal h3{margin:0 0 6px 0;}
+    .modal .muted{margin:0 0 10px 0;}
+    .eventChoices{display:grid;gap:10px;margin-top:10px;}
+    .eventBtn{
+      width:100%;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color:var(--text);
+      font-weight:1000;
+      cursor:pointer;
+      text-align:left;
+    }
+    .eventBtn small{display:block;color:var(--muted);font-weight:900;margin-top:4px;}
   </style>
 </head>
 
@@ -178,87 +212,194 @@
   <div class="app">
     <div class="topbar">
       <div class="brandTitle">
-        <h1>Startupyodha 🇮🇳🚀</h1>
-        <p>Learn business by building it (XP + Revenue + Inventory + Map)</p>
+        <h1>Startupyodha V5 🇮🇳🚀</h1>
+        <p>Idle Guy style founder game • Fun upgrades • Real startup learning</p>
       </div>
-
-      <div class="chipRow">
-        <div class="chip">💰 <small>Money</small> <span id="money">₹150000</span></div>
+      <div class="chips">
+        <div class="chip">💰 <small>Cash</small> <span id="money">₹0</span></div>
         <div class="chip">⭐ <small>Brand</small> <span id="brand">0</span>/100</div>
-        <div class="chip">👥 <small>Team</small> <span id="team">0</span>/50</div>
         <div class="chip">📜 <small>Compliance</small> <span id="compliance">0</span>/100</div>
-        <div class="chip">😵 <small>Stress</small> <span id="stress">10</span>/100</div>
+        <div class="chip">😵 <small>Stress</small> <span id="stress">0</span>/100</div>
+        <div class="chip">⚡ <small>Energy</small> <span id="energy">0</span>/100</div>
       </div>
     </div>
 
     <div class="content">
-      <div class="grid2">
-
+      <div class="grid">
+        <!-- LEFT -->
         <div class="card">
           <div class="sectionTitle">
-            <h2 id="title">Founder Dashboard</h2>
-            <span class="pill" id="pill">Live Mode</span>
+            <h2 id="headline">Founder Dashboard</h2>
+            <span class="pill" id="modePill">Mode: Not Selected</span>
           </div>
 
-          <div class="miniRow">
-            <div class="mini">
-              <h3>🎮 Level</h3>
-              <div class="bigNum" id="levelText">Level 1</div>
-              <div class="smallNum" id="xpText">XP 0/100</div>
-              <div class="bar" style="margin-top:8px;"><div class="barFill" id="xpBarFill"></div></div>
-              <div class="achievements" id="achievements"></div>
+          <div class="tabs">
+            <div class="tab active" data-tab="play">🎮 Play</div>
+            <div class="tab" data-tab="office">🏢 Office</div>
+            <div class="tab" data-tab="team">👥 Team</div>
+            <div class="tab" data-tab="inventory">📦 Inventory</div>
+            <div class="tab" data-tab="missions">✅ Missions</div>
+          </div>
+
+          <div id="tab_play">
+            <div class="twoCols">
+              <div class="mini">
+                <h3>🎖️ Progress</h3>
+                <div class="bigNum" id="levelText">Level 1</div>
+                <div class="smallNum" id="xpText">XP 0/100</div>
+                <div class="bar" style="margin-top:8px;"><div class="barFill" id="xpBar"></div></div>
+                <div class="badges" id="badges"></div>
+              </div>
+
+              <div class="mini">
+                <h3>📈 Business</h3>
+                <div class="smallNum">Day: <b id="dayText">1</b></div>
+                <div class="smallNum">Idle Income/sec: <b id="idleText">₹0</b></div>
+                <div class="smallNum">Orders/day: <b id="ordersText">0</b></div>
+                <div class="smallNum">Rating: <b id="ratingText">4.0</b> ⭐</div>
+              </div>
             </div>
 
+            <div class="btnRow">
+              <button class="btn primary" id="chooseModeBtn">🎯 Choose Business Mode</button>
+              <button class="btn good" id="workBtn">🖐️ Work (Tap)</button>
+              <button class="btn warn" id="runDayBtn">⏭️ Run 1 Day</button>
+            </div>
+
+            <div class="log" id="log">✅ Welcome to Startupyodha V5!\nChoose your business mode to begin.</div>
+          </div>
+
+          <div id="tab_office" style="display:none;">
             <div class="mini">
-              <h3>📈 Metrics</h3>
-              <div class="invGrid">
-                <div class="invBox"><b>Avg Revenue/day</b><span id="avgRev">₹0</span></div>
-                <div class="invBox"><b>Avg Profit/day</b><span id="avgProfit">₹0</span></div>
-                <div class="invBox"><b>Markets</b><span id="marketsCount">1</span></div>
-                <div class="invBox"><b>Day</b><span id="dayText">1</span></div>
+              <h3>🏢 Office Progression (Idle Guy Style)</h3>
+              <div class="muted">Upgrade office to unlock departments, increase efficiency, and reduce stress.</div>
+              <div class="smallNum">Office: <b id="officeName">Bedroom Startup</b></div>
+              <div class="smallNum">Efficiency Bonus: <b id="officeBonus">+0%</b></div>
+
+              <div class="btnRow">
+                <button class="btn primary" id="upgradeOfficeBtn">⬆️ Upgrade Office</button>
+                <button class="btn" id="decorateBtn">✨ Decorate (Brand +)</button>
+              </div>
+            </div>
+
+            <div class="mini" style="margin-top:10px;">
+              <h3>😂 Fun Founder Boosters</h3>
+              <div class="btnRow">
+                <button class="btn good" id="chaiBtn">☕ Chai Booster</button>
+                <button class="btn warn" id="reelsBtn">📱 Motivational Reels</button>
+                <button class="btn bad" id="weekendBtn">😈 Weekend Hustle</button>
+              </div>
+              <div class="muted">Chai = energy, Reels = XP, Weekend Hustle = cash but stress 😅</div>
+            </div>
+          </div>
+
+          <div id="tab_team" style="display:none;">
+            <div class="mini">
+              <h3>👥 Departments (Automation)</h3>
+              <div class="muted">Hire teams to automate income and unlock scaling.</div>
+
+              <div class="twoCols">
+                <div class="mini">
+                  <h3>📞 Sales</h3>
+                  <div class="smallNum">Level: <b id="salesLv">0</b></div>
+                  <button class="btn primary" id="hireSalesBtn">Hire / Upgrade Sales</button>
+                </div>
+                <div class="mini">
+                  <h3>📢 Marketing</h3>
+                  <div class="smallNum">Level: <b id="mktLv">0</b></div>
+                  <button class="btn primary" id="hireMktBtn">Hire / Upgrade Marketing</button>
+                </div>
+                <div class="mini">
+                  <h3>🧾 Operations</h3>
+                  <div class="smallNum">Level: <b id="opsLv">0</b></div>
+                  <button class="btn primary" id="hireOpsBtn">Hire / Upgrade Ops</button>
+                </div>
+                <div class="mini">
+                  <h3>📜 Legal/Compliance</h3>
+                  <div class="smallNum">Level: <b id="legalLv">0</b></div>
+                  <button class="btn primary" id="hireLegalBtn">Hire / Upgrade Legal</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="mini" style="margin-top:10px;">
-            <h3>📦 Inventory</h3>
-            <div class="muted">Produce stock, fulfill orders, avoid returns & stockouts.</div>
-            <div class="invGrid">
-              <div class="invBox"><b>Stock Units</b><span id="stockUnits">0</span></div>
-              <div class="invBox"><b>Unit Cost</b><span id="unitCost">₹0</span></div>
-              <div class="invBox"><b>Selling Price</b><span id="sellPrice">₹0</span></div>
-              <div class="invBox"><b>Return Rate</b><span id="returnRate">0%</span></div>
-            </div>
+          <div id="tab_inventory" style="display:none;">
+            <div class="mini">
+              <h3>📦 Inventory (Only matters most for D2C)</h3>
+              <div class="muted">Produce stock, fulfill orders, avoid returns & stock-outs.</div>
+              <div class="twoCols">
+                <div class="mini">
+                  <h3>Stock</h3>
+                  <div class="bigNum"><span id="stockText">0</span> units</div>
+                  <div class="smallNum">Unit Cost: <b id="unitCost">₹0</b></div>
+                  <div class="smallNum">Sell Price: <b id="sellPrice">₹0</b></div>
+                </div>
+                <div class="mini">
+                  <h3>Quality</h3>
+                  <div class="smallNum">Return Rate: <b id="returnRate">0%</b></div>
+                  <div class="smallNum">Net Profit Margin: <b id="marginText">0%</b></div>
+                </div>
+              </div>
 
-            <div class="btnRow" style="margin-top:10px;">
-              <button class="btn" id="produceBtn">🏭 Produce +50</button>
-              <button class="btn primary" id="runDayBtn">⏭️ Run 1 Day</button>
-              <button class="btn danger" id="clearStockBtn">🧯 Clearance Sale</button>
+              <div class="btnRow">
+                <button class="btn primary" id="produceBtn">🏭 Produce +50</button>
+                <button class="btn warn" id="qualityBtn">✅ Improve Quality</button>
+                <button class="btn bad" id="clearanceBtn">🧯 Clearance Sale</button>
+              </div>
+              <div class="muted">Service + Tech can still use “inventory” as tasks/tools but stock not required.</div>
             </div>
           </div>
 
-          <div class="choices" id="choices"></div>
-          <div class="log" id="log">✅ Welcome! Choose a path to begin.</div>
+          <div id="tab_missions" style="display:none;">
+            <div class="mini">
+              <h3>✅ Real Missions (Learn + Apply)</h3>
+              <div class="muted">These missions teach real startup steps in India. (Proof submission comes in Flutter app.)</div>
 
-          <div class="btnRow">
-            <button class="btn install" id="installBtn" style="display:none;">⬇️ Install App</button>
-            <button class="btn" id="saveBtn">💾 Save</button>
-            <button class="btn primary" id="restartBtn">🔁 Restart</button>
+              <div class="twoCols">
+                <div class="mini">
+                  <h3>Mission 1: Validate Idea</h3>
+                  <div class="muted">Talk to 10 people + note problems.</div>
+                  <button class="btn good" id="missionValidateBtn">Complete (+XP)</button>
+                </div>
+                <div class="mini">
+                  <h3>Mission 2: MSME/Udyam</h3>
+                  <div class="muted">Understand MSME benefits & register when ready.</div>
+                  <button class="btn good" id="missionMsmeBtn">Complete (+Compliance)</button>
+                </div>
+                <div class="mini">
+                  <h3>Mission 3: Pricing Sheet</h3>
+                  <div class="muted">Create pricing + margins for your offer.</div>
+                  <button class="btn good" id="missionPricingBtn">Complete (+Profit)</button>
+                </div>
+                <div class="mini">
+                  <h3>Mission 4: Launch Instagram</h3>
+                  <div class="muted">Create business page + 3 posts.</div>
+                  <button class="btn good" id="missionInstaBtn">Complete (+Brand)</button>
+                </div>
+              </div>
+
+              <div class="btnRow">
+                <button class="btn" id="saveBtn">💾 Save</button>
+                <button class="btn bad" id="resetBtn">🔁 Reset</button>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- RIGHT -->
         <div class="card">
           <div class="sectionTitle">
-            <h2>🗺️ India Expansion Map</h2>
+            <h2>🗺️ India Expansion</h2>
             <span class="pill" id="activeMarketPill">Active: Delhi NCR</span>
           </div>
 
           <div class="mapWrap">
             <div class="mapInfo">
-              <div><b id="selectedStateText">Tap a state</b></div>
-              <div class="mapHint">Unlock via Brand + Avg Revenue</div>
+              <div><b id="mapSelected">Tap a region</b></div>
+              <div class="mapHint">Unlock by Brand + Revenue</div>
             </div>
 
+            <!-- Simple SVG map blocks (upgrade later to full India SVG) -->
             <svg viewBox="0 0 320 360" aria-label="India Map">
               <path id="DELHI_NCR" class="state unlocked" data-name="Delhi NCR" d="M145 70 L170 70 L175 90 L150 95 Z"></path>
               <path id="PUNJAB" class="state locked" data-name="Punjab" d="M110 70 L145 70 L150 95 L115 95 Z"></path>
@@ -276,16 +417,28 @@
           </div>
 
           <div class="mini" style="margin-top:10px;">
-            <h3>📌 Expansion Requirements</h3>
-            <div class="muted" id="reqText">Tap a state to see requirements.</div>
-
-            <div class="btnRow" style="margin-top:10px;">
-              <button class="btn primary" id="unlockStateBtn">🔓 Unlock / Set Active</button>
+            <h3>📌 Requirements</h3>
+            <div class="muted" id="reqText">Tap a region to see unlock conditions.</div>
+            <div class="btnRow">
+              <button class="btn primary" id="unlockBtn">🔓 Unlock / Set Active</button>
             </div>
+          </div>
 
-            <div class="muted" style="margin-top:8px;">
-              Unlocking states boosts demand multiplier 🚀
+          <div class="mini" style="margin-top:10px;">
+            <h3>🔥 Daily Funny Events</h3>
+            <div class="muted">Every few days, something crazy happens. Choose wisely 😂</div>
+            <div class="btnRow">
+              <button class="btn warn" id="forceEventBtn">🎲 Trigger Event (Test)</button>
             </div>
+          </div>
+
+          <div class="mini" style="margin-top:10px;">
+            <h3>💾 Save & Backup</h3>
+            <div class="btnRow">
+              <button class="btn" id="saveBtn2">💾 Save</button>
+              <button class="btn bad" id="resetBtn2">🧨 Reset</button>
+            </div>
+            <div class="muted">Tip: If something breaks, reset and start fresh.</div>
           </div>
         </div>
 
@@ -293,358 +446,899 @@
     </div>
   </div>
 
+  <!-- EVENT MODAL -->
+  <div class="modalBg" id="eventModal">
+    <div class="modal">
+      <h3 id="eventTitle">Event</h3>
+      <p class="muted" id="eventDesc">Event description</p>
+      <div class="eventChoices" id="eventChoices"></div>
+      <div class="btnRow" style="margin-top:10px;">
+        <button class="btn" id="closeEventBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
 <script>
-  // PWA install button
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+/* ===========================
+   PWA (optional)
+=========================== */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+}
+
+/* ===========================
+   Helpers
+=========================== */
+const fmtINR = (n)=>"₹"+Math.round(n).toLocaleString("en-IN");
+const clamp = (v,min,max)=>Math.max(min,Math.min(max,v));
+const $ = (id)=>document.getElementById(id);
+
+function xpReq(lvl){ return 100 + (lvl-1)*35; }
+
+/* ===========================
+   Game State
+=========================== */
+const defaultState = () => ({
+  mode: null, // "D2C" | "SERVICE" | "TECH"
+  day: 1,
+  money: 150000,
+  brand: 0,
+  compliance: 0,
+  stress: 10,
+  energy: 80,
+
+  xp: 0,
+  level: 1,
+  badges: [],
+
+  rating: 4.0,
+
+  officeLevel: 0, // 0..4
+  offices: [
+    { name:"Bedroom Startup", bonus:0 },
+    { name:"Coworking Space", bonus:6 },
+    { name:"Small Office", bonus:12 },
+    { name:"HQ Office", bonus:20 },
+    { name:"Corporate Tower", bonus:30 },
+  ],
+
+  team: { sales:0, mkt:0, ops:0, legal:0 },
+
+  inventory: { stock: 0, unitCost: 35, sellPrice: 79, returnRate: 0.08 },
+
+  marketsUnlocked: ["DELHI_NCR"],
+  activeMarket: "DELHI_NCR",
+  selectedMarket: null,
+
+  avgRevWindow: [0,0,0,0,0,0,0],
+  avgProfitWindow: [0,0,0,0,0,0,0],
+
+  ordersToday: 0,
+});
+
+let S = defaultState();
+
+/* ===========================
+   Markets
+=========================== */
+const marketData = {
+  DELHI_NCR:{name:"Delhi NCR", reqBrand:0,  reqAvgRev:0},
+  PUNJAB:   {name:"Punjab",    reqBrand:16, reqAvgRev:8000},
+  RAJASTHAN:{name:"Rajasthan", reqBrand:20, reqAvgRev:10000},
+  UP:       {name:"Uttar Pradesh", reqBrand:24, reqAvgRev:12000},
+  MP:       {name:"Madhya Pradesh", reqBrand:28, reqAvgRev:14000},
+  GUJARAT:  {name:"Gujarat", reqBrand:32, reqAvgRev:15500},
+  MAHARASHTRA:{name:"Maharashtra", reqBrand:36, reqAvgRev:17500},
+  TELANGANA:{name:"Telangana", reqBrand:40, reqAvgRev:19000},
+  KARNATAKA:{name:"Karnataka", reqBrand:42, reqAvgRev:20000},
+  WB:       {name:"West Bengal", reqBrand:45, reqAvgRev:21000},
+  ODISHA:   {name:"Odisha", reqBrand:48, reqAvgRev:22000},
+  TAMIL_NADU:{name:"Tamil Nadu", reqBrand:50, reqAvgRev:23000},
+};
+
+/* ===========================
+   Badges / Achievements
+=========================== */
+function addBadge(name){
+  if(S.badges.includes(name)) return;
+  S.badges.push(name);
+  grantXP(45);
+}
+
+function renderBadges(){
+  const wrap = $("badges");
+  wrap.innerHTML = "";
+  if(S.badges.length===0){
+    const b=document.createElement("div");
+    b.className="badge";
+    b.innerText="🏁 No badges yet";
+    wrap.appendChild(b);
+    return;
   }
-  let deferredPrompt = null;
-  const installBtn = document.getElementById("installBtn");
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtn.style.display = "inline-block";
+  S.badges.slice(-4).forEach(x=>{
+    const b=document.createElement("div");
+    b.className="badge";
+    b.innerText="🏆 "+x;
+    wrap.appendChild(b);
   });
-  installBtn.addEventListener("click", async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    await deferredPrompt.userChoice;
-    deferredPrompt = null;
-    installBtn.style.display = "none";
-  });
+}
 
-  const fmtINR = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
-  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+function grantXP(x){
+  S.xp += x;
+  while(S.xp >= xpReq(S.level)){
+    S.xp -= xpReq(S.level);
+    S.level++;
+    addBadge("Level Up "+S.level+" 🎉");
+  }
+}
 
-  const state = {
-    stageIndex: 0,
-    stats: { money:150000, brand:0, team:0, compliance:0, stress:10 },
-    xp: 0, level: 1, achievements: [],
-    inventory: { stock:0, unitCost:35, sellingPrice:79, returnRate:0.08 },
-    day: 1,
-    dailyRevenue: [0,0,0,0,0,0,0],
-    dailyProfit:  [0,0,0,0,0,0,0],
-    marketsUnlocked: ["DELHI_NCR"],
-    activeMarket: "DELHI_NCR",
-    selectedMarket: null,
-  };
+/* ===========================
+   Economy (Idle Guy feel)
+=========================== */
+function officeBonusPct(){
+  return S.offices[S.officeLevel].bonus;
+}
 
-  const marketData = {
-    DELHI_NCR:{name:"Delhi NCR", reqBrand:0,  reqAvgRev:0},
-    PUNJAB:   {name:"Punjab",    reqBrand:18, reqAvgRev:9000},
-    RAJASTHAN:{name:"Rajasthan", reqBrand:22, reqAvgRev:11000},
-    UP:       {name:"Uttar Pradesh", reqBrand:25, reqAvgRev:12000},
-    MP:       {name:"Madhya Pradesh", reqBrand:28, reqAvgRev:14000},
-    GUJARAT:  {name:"Gujarat", reqBrand:32, reqAvgRev:15500},
-    MAHARASHTRA:{name:"Maharashtra", reqBrand:36, reqAvgRev:17500},
-    TELANGANA:{name:"Telangana", reqBrand:40, reqAvgRev:19000},
-    KARNATAKA:{name:"Karnataka", reqBrand:42, reqAvgRev:20000},
-    WB:       {name:"West Bengal", reqBrand:45, reqAvgRev:21000},
-    ODISHA:   {name:"Odisha", reqBrand:48, reqAvgRev:22000},
-    TAMIL_NADU:{name:"Tamil Nadu", reqBrand:50, reqAvgRev:23000},
-  };
+function marketMultiplier(){
+  // unlocked markets increase multiplier
+  return 1 + (S.marketsUnlocked.length-1)*0.18;
+}
 
-  function xpReq(lvl){ return 100 + (lvl-1)*30; }
-  function log(t){ document.getElementById("log").innerText = t; }
+function teamIncomeMultiplier(){
+  // sales + marketing + ops scale income
+  return 1 + (S.team.sales*0.10) + (S.team.mkt*0.12) + (S.team.ops*0.08);
+}
 
-  function grantXP(x){
-    state.xp += x;
-    while(state.xp >= xpReq(state.level)){
-      state.xp -= xpReq(state.level);
-      state.level++;
-      log(`🎉 LEVEL UP! Now Level ${state.level}`);
+function compliancePenalty(){
+  // low compliance -> penalty
+  return 1 - ((100 - S.compliance)/700);
+}
+
+function stressPenalty(){
+  return 1 - (S.stress/170);
+}
+
+function energyPenalty(){
+  return 1 - ((100 - S.energy)/260);
+}
+
+function baseIdleIncomePerSec(){
+  if(!S.mode) return 0;
+
+  let base = 40; // default
+  if(S.mode==="D2C") base = 55;
+  if(S.mode==="SERVICE") base = 48;
+  if(S.mode==="TECH") base = 42;
+
+  base *= marketMultiplier();
+  base *= teamIncomeMultiplier();
+  base *= (1 + officeBonusPct()/100);
+  base *= clamp(compliancePenalty(),0.70,1.05);
+  base *= clamp(stressPenalty(),0.55,1.00);
+  base *= clamp(energyPenalty(),0.65,1.00);
+
+  // brand increases trust -> more conversion
+  base *= (1 + S.brand/250);
+
+  return Math.max(0, Math.round(base));
+}
+
+function workTap(){
+  if(!S.mode){
+    log("❌ Choose a business mode first!");
+    return;
+  }
+  if(S.energy <= 5){
+    log("😵 Low energy! Take Chai Booster ☕");
+    S.stress = clamp(S.stress+2,0,100);
+    updateUI();
+    return;
+  }
+
+  // Tap = quick cash + xp
+  const tapMoney = Math.round(250 + S.level*40);
+  S.money += tapMoney;
+  S.energy = clamp(S.energy - 4, 0, 100);
+  S.stress = clamp(S.stress + 1, 0, 100);
+  grantXP(10);
+
+  if(S.money >= 200000) addBadge("First 2L Cash 💰");
+  log(`🖐️ You worked hard!\n+${fmtINR(tapMoney)} cash\nEnergy -4 | Stress +1`);
+  updateUI();
+}
+
+/* ===========================
+   Inventory (D2C heavy)
+=========================== */
+function calcReturnRate(){
+  let rr = S.inventory.returnRate;
+  rr -= (S.compliance/1200);
+  rr -= (S.team.ops/2200);
+  rr += (S.stress/1700);
+  return clamp(rr,0.02,0.18);
+}
+
+function produce(count=50){
+  if(S.mode!=="D2C"){
+    log("ℹ️ Production is mainly for D2C mode.\n(You can still play without stock.)");
+  }
+  const cost = count * S.inventory.unitCost;
+  if(S.money < cost){
+    log(`💸 Not enough cash to produce.\nNeed ${fmtINR(cost)} | Have ${fmtINR(S.money)}`);
+    return;
+  }
+  S.money -= cost;
+  S.inventory.stock += count;
+  S.energy = clamp(S.energy - 6, 0, 100);
+  grantXP(20);
+  addBadge("Manufacturer 🏭");
+  log(`🏭 Produced ${count} units\nCost: ${fmtINR(cost)}\nStock: ${S.inventory.stock}`);
+  updateUI();
+}
+
+function improveQuality(){
+  const cost = 18000 + S.team.ops*2500;
+  if(S.money < cost){
+    log(`💸 Not enough cash.\nNeed ${fmtINR(cost)} | Have ${fmtINR(S.money)}`);
+    return;
+  }
+  S.money -= cost;
+  S.inventory.returnRate = clamp(S.inventory.returnRate - 0.015, 0.02, 0.18);
+  S.brand = clamp(S.brand + 2, 0, 100);
+  S.compliance = clamp(S.compliance + 2, 0, 100);
+  grantXP(25);
+  addBadge("Quality Upgrade ✅");
+  log(`✅ Quality improved!\nReturn rate reduced.\nBrand +2 | Compliance +2`);
+  updateUI();
+}
+
+function clearanceSale(){
+  if(S.inventory.stock<=0){
+    log("🧯 No stock to clear.");
+    return;
+  }
+  const price = Math.round(S.inventory.sellPrice * 0.55);
+  const revenue = S.inventory.stock * price;
+  S.money += revenue;
+  S.brand = clamp(S.brand - 2, 0, 100);
+  S.stress = clamp(S.stress - 1, 0, 100);
+  log(`🧯 Clearance sale done!\nSold ${S.inventory.stock} units at ₹${price}\nCash +${fmtINR(revenue)}\nBrand -2`);
+  S.inventory.stock = 0;
+  updateUI();
+}
+
+/* ===========================
+   Run a business day
+=========================== */
+function avg(arr){ return Math.round(arr.reduce((a,b)=>a+b,0)/arr.length); }
+
+function runDay(){
+  if(!S.mode){
+    log("❌ Choose a business mode first!");
+    return;
+  }
+
+  // daily demand (fun + real)
+  let demand = Math.round(6 + S.brand*0.35 + S.team.sales*1.4 + S.team.mkt*1.2);
+  demand *= marketMultiplier();
+  demand *= (0.85 + Math.random()*0.35);
+  demand = Math.max(0, Math.round(demand));
+
+  // TECH mode: no stock needed
+  // SERVICE: capacity limited by ops
+  // D2C: must have stock
+  let fulfilled = demand;
+  let returns = 0;
+
+  if(S.mode==="D2C"){
+    fulfilled = Math.min(demand, S.inventory.stock);
+    const rr = calcReturnRate();
+    returns = Math.round(fulfilled * rr);
+    S.inventory.stock = Math.max(0, S.inventory.stock - fulfilled + Math.round(returns*0.35));
+  }
+
+  if(S.mode==="SERVICE"){
+    // capacity limit by ops level
+    const cap = Math.max(2, 4 + S.team.ops*3);
+    fulfilled = Math.min(demand, cap);
+  }
+
+  if(S.mode==="TECH"){
+    // churn risk if compliance low
+    if(S.compliance < 10 && Math.random() < 0.25){
+      fulfilled = Math.max(0, Math.round(fulfilled*0.7));
     }
   }
 
-  function unlockAchievement(key){
-    if(state.achievements.includes(key)) return;
-    state.achievements.push(key);
+  const netSold = Math.max(0, fulfilled - returns);
+
+  let revenue = 0;
+  let cogs = 0;
+
+  if(S.mode==="D2C"){
+    revenue = netSold * S.inventory.sellPrice;
+    cogs = netSold * S.inventory.unitCost;
+  }
+  if(S.mode==="SERVICE"){
+    revenue = netSold * (900 + S.level*60);
+    cogs = netSold * (150 + S.team.ops*40);
+  }
+  if(S.mode==="TECH"){
+    revenue = netSold * (500 + S.level*55);
+    cogs = netSold * (90 + S.team.ops*30);
+  }
+
+  // operating costs
+  const salaries = (S.team.sales+S.team.mkt+S.team.ops+S.team.legal) * 1200;
+  const marketing = Math.round(revenue * (0.08 + S.team.mkt*0.01));
+  const admin = 900 + Math.round((100 - S.compliance) * 16);
+  const opsCost = 1100 + Math.round(S.stress*18);
+
+  const expenses = cogs + salaries + marketing + admin + opsCost;
+  const profit = revenue - expenses;
+
+  S.money = Math.max(0, S.money + profit);
+
+  // brand & rating dynamics
+  if(netSold >= 10) S.brand += 1;
+  if(netSold >= 22) S.brand += 1;
+  if(demand > fulfilled) { S.brand -= 1; S.stress += 2; }
+  if(profit > 0) { S.stress -= 2; S.energy -= 4; } else { S.stress += 4; S.energy -= 6; }
+
+  S.brand = clamp(S.brand,0,100);
+  S.stress = clamp(S.stress,0,100);
+  S.energy = clamp(S.energy,0,100);
+
+  // compliance slowly improves if legal hired
+  S.compliance += Math.round(S.team.legal*0.8);
+  if(S.brand > 20) S.compliance += 1;
+  S.compliance = clamp(S.compliance,0,100);
+
+  // rating
+  let ratingDelta = 0;
+  if(profit > 0) ratingDelta += 0.03;
+  if(demand > fulfilled) ratingDelta -= 0.08;
+  if(S.mode==="D2C" && returns > 0) ratingDelta -= 0.05;
+  S.rating = clamp((S.rating + ratingDelta), 2.6, 5.0);
+
+  S.ordersToday = netSold;
+
+  grantXP(profit > 0 ? 25 : 12);
+
+  // avg windows
+  S.avgRevWindow.shift(); S.avgRevWindow.push(revenue);
+  S.avgProfitWindow.shift(); S.avgProfitWindow.push(profit);
+
+  S.day++;
+
+  if(netSold >= 15) addBadge("Order Beast 📦");
+  if(avg(S.avgRevWindow) >= 15000) addBadge("Revenue Runner 📈");
+  if(avg(S.avgProfitWindow) >= 3000) addBadge("Profit Positive 💰");
+  if(S.brand >= 30) addBadge("Brand Rising ⭐");
+  if(S.compliance >= 25) addBadge("MSME Mindset 📜");
+
+  // random event
+  if(S.day % 3 === 0) openRandomEvent();
+
+  log(
+    `📆 Day ${S.day}\n`+
+    `Demand: ${demand} | Fulfilled: ${fulfilled}\n`+
+    (S.mode==="D2C" ? `Returns: ${returns} | Net Sold: ${netSold}\n` : `Net Jobs: ${netSold}\n`) +
+    `Revenue: ${fmtINR(revenue)}\nProfit: ${fmtINR(profit)}\n`+
+    `Rating: ${S.rating.toFixed(1)} ⭐`
+  );
+  updateUI();
+}
+
+/* ===========================
+   Team Hiring
+=========================== */
+function upgradeCost(base, level){
+  return Math.round(base * Math.pow(1.45, level));
+}
+function hireDept(dept){
+  if(!S.mode){
+    log("❌ Choose a business mode first!");
+    return;
+  }
+
+  const baseCost = (dept==="sales")?18000:(dept==="mkt")?22000:(dept==="ops")?20000:26000;
+  const lvl = S.team[dept];
+  const cost = upgradeCost(baseCost, lvl);
+
+  if(S.money < cost){
+    log(`💸 Not enough cash to hire/upgrade ${dept.toUpperCase()}.\nNeed ${fmtINR(cost)} | Have ${fmtINR(S.money)}`);
+    return;
+  }
+
+  S.money -= cost;
+  S.team[dept] += 1;
+  grantXP(18);
+
+  if(dept==="sales") addBadge("Sales Machine 📞");
+  if(dept==="mkt") addBadge("Marketing Beast 📢");
+  if(dept==="ops") addBadge("Ops Ninja 🧾");
+  if(dept==="legal") addBadge("Legal Shield 📜");
+
+  // hiring reduces stress slightly
+  S.stress = clamp(S.stress - 2, 0, 100);
+
+  log(`👥 Upgraded ${dept.toUpperCase()} to Level ${S.team[dept]}\nCost: ${fmtINR(cost)}\nStress -2`);
+  updateUI();
+}
+
+/* ===========================
+   Office Upgrades + Boosters
+=========================== */
+function upgradeOffice(){
+  const next = S.officeLevel + 1;
+  if(next >= S.offices.length){
+    log("🏙️ You already have the best office!");
+    return;
+  }
+  const cost = 60000 + next*75000;
+  if(S.money < cost){
+    log(`💸 Need ${fmtINR(cost)} to upgrade office.\nHave ${fmtINR(S.money)}`);
+    return;
+  }
+  S.money -= cost;
+  S.officeLevel = next;
+  S.brand = clamp(S.brand + 2, 0, 100);
+  S.stress = clamp(S.stress - 4, 0, 100);
+  grantXP(40);
+  addBadge("Office Upgrade 🏢");
+  log(`🏢 Office upgraded to: ${S.offices[S.officeLevel].name}\nBonus: +${officeBonusPct()}%\nBrand +2 | Stress -4`);
+  updateUI();
+}
+
+function decorateOffice(){
+  const cost = 9000 + S.officeLevel*3500;
+  if(S.money < cost){
+    log(`💸 Need ${fmtINR(cost)} to decorate.\nHave ${fmtINR(S.money)}`);
+    return;
+  }
+  S.money -= cost;
+  S.brand = clamp(S.brand + 1, 0, 100);
+  grantXP(10);
+  log("✨ Office decorated!\nBrand +1");
+  updateUI();
+}
+
+function chaiBooster(){
+  const cost = 300;
+  if(S.money < cost){
+    log("☕ Even chai needs money bro 😭");
+    return;
+  }
+  S.money -= cost;
+  S.energy = clamp(S.energy + 25, 0, 100);
+  S.stress = clamp(S.stress - 2, 0, 100);
+  grantXP(5);
+  log("☕ Chai Booster activated!\nEnergy +25 | Stress -2");
+  updateUI();
+}
+
+function reelsBooster(){
+  const cost = 600;
+  if(S.money < cost){
+    log("📱 No money for data pack 😭");
+    return;
+  }
+  S.money -= cost;
+  grantXP(35);
+  S.stress = clamp(S.stress + 1, 0, 100);
+  log("📱 Motivational reels watched!\nXP +35 | Stress +1 (addicted lol)");
+  updateUI();
+}
+
+function weekendHustle(){
+  const cost = 0;
+  // high risk high reward
+  const gain = 8000 + Math.round(Math.random()*9000);
+  S.money += gain;
+  S.stress = clamp(S.stress + 8, 0, 100);
+  S.energy = clamp(S.energy - 10, 0, 100);
+  grantXP(18);
+  log(`😈 Weekend Hustle!\nCash +${fmtINR(gain)}\nStress +8 | Energy -10`);
+  updateUI();
+}
+
+/* ===========================
+   Missions (simulate proof)
+=========================== */
+function missionDone(key, effectsFn){
+  if(S.badges.includes(key)){
+    log("✅ Already completed this mission.");
+    return;
+  }
+  addBadge(key);
+  effectsFn();
+  updateUI();
+}
+function mValidate(){
+  missionDone("Validation Done ✅", ()=>{
+    grantXP(60);
+    S.brand = clamp(S.brand + 3,0,100);
+    log("✅ Mission Completed: Idea Validation\nBrand +3 | XP ++");
+  });
+}
+function mMsme(){
+  missionDone("MSME Ready 📜", ()=>{
+    S.compliance = clamp(S.compliance + 12,0,100);
+    S.stress = clamp(S.stress - 2,0,100);
+    log("✅ Mission Completed: MSME/Udyam Awareness\nCompliance +12 | Stress -2");
+  });
+}
+function mPricing(){
+  missionDone("Pricing Master 💰", ()=>{
     grantXP(40);
-    renderAchievements();
-  }
+    S.inventory.sellPrice += 4;
+    log("✅ Mission Completed: Pricing Sheet\nSell Price +₹4 | XP +");
+  });
+}
+function mInsta(){
+  missionDone("Launch IG 📸", ()=>{
+    S.brand = clamp(S.brand + 6,0,100);
+    S.stress = clamp(S.stress + 1,0,100);
+    grantXP(30);
+    log("✅ Mission Completed: Instagram Launch\nBrand +6 | XP +");
+  });
+}
 
-  function renderAchievements(){
-    const el = document.getElementById("achievements");
-    el.innerHTML = "";
-    if(state.achievements.length === 0){
-      const b = document.createElement("div");
-      b.className="badge"; b.innerText="🏁 No achievements yet";
-      el.appendChild(b); return;
-    }
-    state.achievements.slice(-4).forEach(a=>{
-      const b=document.createElement("div");
-      b.className="badge"; b.innerText="🏆 "+a;
-      el.appendChild(b);
-    });
-  }
+/* ===========================
+   Map Expansion
+=========================== */
+function avgRevenue(){ return avg(S.avgRevWindow); }
 
-  function avg(arr){ return Math.round(arr.reduce((a,b)=>a+b,0)/arr.length); }
-  function avgRevenue(){ return avg(state.dailyRevenue); }
-  function avgProfit(){ return avg(state.dailyProfit); }
+function selectMarket(id){
+  document.querySelectorAll(".state").forEach(s=>s.classList.remove("active"));
+  const el = document.getElementById(id);
+  if(el) el.classList.add("active");
+  S.selectedMarket = id;
 
-  function calcReturnsRate(){
-    const s=state.stats;
-    let rr=state.inventory.returnRate;
-    rr -= (s.compliance/1200);
-    rr -= (s.team/2000);
-    rr += (s.stress/1500);
-    return clamp(rr,0.02,0.18);
-  }
+  const m = marketData[id];
+  $("mapSelected").innerText = "Selected: "+m.name;
 
-  function calcDemandUnits(){
-    const s=state.stats;
-    const inv=state.inventory;
-    const marketFactor = 1 + (state.marketsUnlocked.length-1)*0.18;
-    const stressPenalty = 1 - (s.stress/180);
-    const complianceBoost = 1 + (s.compliance/300);
-    const pricePenalty = 1 - ((inv.sellingPrice-79)/400);
-    let units = (3 + s.brand*0.35 + s.team*0.25) * marketFactor * stressPenalty * complianceBoost * pricePenalty;
-    units *= (0.85 + Math.random()*0.35);
-    return Math.max(0, Math.round(units));
-  }
+  const unlocked = S.marketsUnlocked.includes(id);
+  $("reqText").innerText =
+    `Unlock Requirements:\n⭐ Brand ≥ ${m.reqBrand}\n📈 Avg Revenue/day ≥ ₹${m.reqAvgRev}\n\n`+
+    (unlocked ? "✅ Unlocked (tap unlock to set active)" : "🔒 Locked");
+}
 
-  function runBusinessDay(){
-    const s=state.stats;
-    const inv=state.inventory;
-
-    const demand=calcDemandUnits();
-    const fulfilled=Math.min(inv.stock,demand);
-    const stockOut=Math.max(0,demand-fulfilled);
-
-    const rr=calcReturnsRate();
-    const returns=Math.round(fulfilled*rr);
-    const netSold=Math.max(0,fulfilled-returns);
-
-    const revenue=netSold*inv.sellingPrice;
-    const cogs=netSold*inv.unitCost;
-
-    const salary=s.team*700;
-    const ops=1200+Math.round(s.stress*25);
-    const admin=800+Math.round((100-s.compliance)*18);
-    const marketing=Math.round(revenue*0.10);
-
-    const expenses=salary+ops+admin+marketing+cogs;
-    const profit=revenue-expenses;
-
-    s.money=Math.max(0,s.money+profit);
-    inv.stock=Math.max(0, inv.stock-fulfilled + Math.round(returns*0.35));
-
-    if(stockOut>0) s.brand -= 1;
-    if(netSold>=8) s.brand += 1;
-    if(netSold>=18) s.brand += 1;
-    s.brand=clamp(s.brand,0,100);
-
-    if(profit>0) s.stress -= 2; else s.stress += 4;
-    if(stockOut>0) s.stress += 2;
-    s.stress=clamp(s.stress,0,100);
-
-    if(s.brand>20) s.compliance += 1;
-    s.compliance=clamp(s.compliance,0,100);
-
-    grantXP(profit>0?20:10);
-
-    state.dailyRevenue.shift(); state.dailyRevenue.push(revenue);
-    state.dailyProfit.shift(); state.dailyProfit.push(profit);
-
-    state.day++;
-    log(
-      `📆 Day ${state.day}\nDemand: ${demand} | Fulfilled: ${fulfilled}\nReturns: ${returns} | Net Sold: ${netSold}\nRevenue: ${fmtINR(revenue)} | Profit: ${fmtINR(profit)}\n`+
-      (stockOut>0?`⚠️ Stock-out: ${stockOut} missed\n`:`✅ Stock OK\n`)
-    );
-
-    if(netSold>=15) unlockAchievement("Order Beast 📦");
-    if(avgRevenue()>=15000) unlockAchievement("Revenue Runner 📈");
-    if(avgProfit()>=3000) unlockAchievement("Profit Positive 💰");
-
-    updateUI();
-  }
-
-  function produceUnits(count=50){
-    const inv=state.inventory;
-    const s=state.stats;
-    const cost=count*inv.unitCost;
-    if(s.money<cost){ log(`❌ Not enough money.\nNeed ${fmtINR(cost)} | Have ${fmtINR(s.money)}`); return; }
-    s.money-=cost;
-    inv.stock+=count;
-    grantXP(18);
-    unlockAchievement("Manufacturer 🏭");
-    log(`🏭 Produced ${count} units\nCost: ${fmtINR(cost)}\nStock: ${inv.stock}`);
-    updateUI();
-  }
-
-  function clearanceSale(){
-    const inv=state.inventory;
-    const s=state.stats;
-    if(inv.stock<=0){ log("🧯 No stock to clear."); return; }
-    const price=Math.round(inv.sellingPrice*0.6);
-    const revenue=inv.stock*price;
-    s.money+=revenue;
-    s.brand=clamp(s.brand-2,0,100);
-    s.stress=clamp(s.stress-2,0,100);
-    log(`🧯 Clearance sale done!\nSold ${inv.stock} units at ₹${price}\nCash: ${fmtINR(revenue)}\nBrand -2`);
-    inv.stock=0;
-    updateUI();
-  }
-
-  const stages=[
-    {title:"Stage 1: Choose Idea 💡", pill:"Foundation", choices:[
-      {title:"D2C Health Beverage Brand 🥤", meta:["Brand +","Inventory +","XP ++"], tags:["good","good","good"],
-        apply:()=>{ state.stats.brand+=10; state.inventory.unitCost=32; state.inventory.sellingPrice=79; grantXP(55); unlockAchievement("D2C Starter 🥤"); log("✅ D2C selected. Focus on marketing + stock."); }},
-      {title:"Service Business 🛠️", meta:["Team +","Brand +","Stress +"], tags:["good","good","warn"],
-        apply:()=>{ state.stats.brand+=7; state.stats.team+=5; state.inventory.unitCost=0; state.inventory.sellingPrice=0; unlockAchievement("Service Hustler 🛠️"); log("✅ Service model selected."); }},
-    ]},
-    {title:"Stage 2: Legal Setup 🧾", pill:"Compliance", choices:[
-      {title:"GST + MSME + Current Account ✅", meta:["Compliance ++","Returns ↓","XP ++"], tags:["good","good","good"],
-        apply:()=>{ state.stats.compliance+=25; state.inventory.returnRate=clamp(state.inventory.returnRate-0.02,0.02,0.18); grantXP(60); unlockAchievement("Compliance King 📜"); log("✅ Compliance strong. Returns reduce."); }},
-      {title:"Skip compliance (Risk) ❌", meta:["Compliance --","Returns ↑","Risk ++"], tags:["bad","bad","bad"],
-        apply:()=>{ state.stats.compliance-=15; state.inventory.returnRate=clamp(state.inventory.returnRate+0.03,0.02,0.18); grantXP(12); log("❌ Risk increased."); }},
-    ]},
-    {title:"Stage 3: Build Team 👥", pill:"Execution", choices:[
-      {title:"Lean team + freelancers 🎯", meta:["Money -","Team +","XP +"], tags:["warn","good","good"],
-        apply:()=>{ state.stats.money-=20000; state.stats.team+=10; state.stats.stress+=8; grantXP(35); unlockAchievement("Team Builder 👥"); log("✅ Lean team onboarded."); }},
-      {title:"Core departments (Sales+Mkt+Ops) ⚡", meta:["Money --","Team ++","Brand +"], tags:["bad","good","good"],
-        apply:()=>{ state.stats.money-=80000; state.stats.team+=20; state.stats.brand+=8; state.stats.stress+=10; grantXP(55); unlockAchievement("Department Boss 🧠"); log("✅ Core departments ready."); }},
-    ]},
-    {title:"Stage 4: Marketing 📢", pill:"Growth", choices:[
-      {title:"Online growth (Insta + Influencers) 📱", meta:["Brand +++","Orders +","XP ++"], tags:["good","good","good"],
-        apply:()=>{ state.stats.money-=50000; state.stats.brand+=18; grantXP(70); unlockAchievement("Marketing Beast 📢"); log("✅ Demand will jump. Keep inventory ready!"); }},
-      {title:"Offline distribution push 🏪", meta:["Brand ++","Map unlock +","XP +"], tags:["good","good","good"],
-        apply:()=>{ state.stats.money-=35000; state.stats.brand+=12; grantXP(50); unlockAchievement("Distributor Hunter 🏪"); log("✅ Offline distribution improves expansion."); }},
-    ]},
-  ];
-
-  function renderChoices(){
-    const el=document.getElementById("choices");
-    el.innerHTML="";
-    const stage=stages[state.stageIndex];
-    if(!stage){
-      el.innerHTML = `<div class="mini"><h3>🏁 Freeplay Mode</h3><div class="muted">Now scale using inventory + expansion + profit.</div></div>`;
-      return;
-    }
-    document.getElementById("title").innerText=stage.title;
-    document.getElementById("pill").innerText=stage.pill;
-
-    stage.choices.forEach(c=>{
-      const btn=document.createElement("button");
-      btn.className="choice";
-      btn.innerHTML=`<div class="choiceTitle">${c.title}</div>
-        <div class="choiceMeta">${c.meta.map((m,i)=>`<span class="tag ${c.tags[i]}">${m}</span>`).join("")}</div>`;
-      btn.onclick=()=>{
-        c.apply();
-        runBusinessDay(); runBusinessDay();
-        state.stageIndex++;
-        updateUI(); renderChoices();
-      };
-      el.appendChild(btn);
-    });
-  }
-
-  function setSelectedMarket(id){
-    document.querySelectorAll(".state").forEach(s=>s.classList.remove("active"));
+function refreshMap(){
+  Object.keys(marketData).forEach(id=>{
     const el=document.getElementById(id);
     if(!el) return;
-    el.classList.add("active");
-    state.selectedMarket=id;
-    const m=marketData[id];
-    document.getElementById("selectedStateText").innerText=`Selected: ${m.name}`;
-    document.getElementById("reqText").innerText=
-      `Unlock Requirements:\n⭐ Brand ≥ ${m.reqBrand}\n📈 Avg Revenue/day ≥ ₹${m.reqAvgRev}\n\n`+
-      (state.marketsUnlocked.includes(id) ? "✅ Already unlocked (tap unlock to set active)" : "🔒 Locked");
-  }
+    el.classList.remove("unlocked","locked");
+    el.classList.add(S.marketsUnlocked.includes(id) ? "unlocked" : "locked");
+  });
+  const activeEl=document.getElementById(S.activeMarket);
+  if(activeEl) activeEl.classList.add("active");
+  $("activeMarketPill").innerText = "Active: "+marketData[S.activeMarket].name;
+}
 
-  function refreshMap(){
-    Object.keys(marketData).forEach(id=>{
-      const el=document.getElementById(id);
-      if(!el) return;
-      const unlocked=state.marketsUnlocked.includes(id);
-      el.classList.remove("unlocked","locked");
-      el.classList.add(unlocked?"unlocked":"locked");
-    });
-    const activeEl=document.getElementById(state.activeMarket);
-    if(activeEl) activeEl.classList.add("active");
-    document.getElementById("activeMarketPill").innerText="Active: "+marketData[state.activeMarket].name;
-  }
+function unlockMarket(){
+  const id = S.selectedMarket;
+  if(!id){ log("🗺️ Select a region first."); return; }
 
-  function unlockSelectedMarket(){
-    const id=state.selectedMarket;
-    if(!id){ log("🗺️ Select a state first."); return; }
-    const m=marketData[id];
-    if(state.marketsUnlocked.includes(id)){
-      state.activeMarket=id;
-      refreshMap();
-      log(`✅ Active market set to ${m.name}`);
-      return;
-    }
-    if(state.stats.brand<m.reqBrand || avgRevenue()<m.reqAvgRev){
-      log(`❌ Can't unlock ${m.name}\nNeed Brand ${m.reqBrand}+ AND Avg Rev ₹${m.reqAvgRev}+`);
-      return;
-    }
-    const cost=25000+Math.round(m.reqBrand*400);
-    if(state.stats.money<cost){ log(`💸 Need ${fmtINR(cost)} to expand.\nYou have ${fmtINR(state.stats.money)}`); return; }
-    state.stats.money-=cost;
-    state.marketsUnlocked.push(id);
-    state.activeMarket=id;
-    state.stats.brand=clamp(state.stats.brand+3,0,100);
-    state.stats.stress=clamp(state.stats.stress-3,0,100);
-    grantXP(80);
-    unlockAchievement("State Expansion 🗺️");
+  const m = marketData[id];
+  if(S.marketsUnlocked.includes(id)){
+    S.activeMarket = id;
     refreshMap();
-    log(`🚀 Expanded into ${m.name}\nCost: ${fmtINR(cost)}\nBrand +3, Stress -3`);
+    log(`✅ Active market set: ${m.name}`);
     updateUI();
+    return;
   }
 
-  function updateUI(){
-    const s=state.stats, inv=state.inventory;
-    document.getElementById("money").innerText=fmtINR(s.money);
-    document.getElementById("brand").innerText=clamp(s.brand,0,100);
-    document.getElementById("team").innerText=clamp(s.team,0,50);
-    document.getElementById("compliance").innerText=clamp(s.compliance,0,100);
-    document.getElementById("stress").innerText=clamp(s.stress,0,100);
-
-    document.getElementById("levelText").innerText=`Level ${state.level}`;
-    document.getElementById("xpText").innerText=`XP ${state.xp}/${xpReq(state.level)}`;
-    document.getElementById("xpBarFill").style.width=`${Math.min(100,(state.xp/xpReq(state.level))*100)}%`;
-
-    document.getElementById("stockUnits").innerText=inv.stock;
-    document.getElementById("unitCost").innerText=fmtINR(inv.unitCost);
-    document.getElementById("sellPrice").innerText=fmtINR(inv.sellingPrice);
-    document.getElementById("returnRate").innerText=Math.round(calcReturnsRate()*100)+"%";
-
-    document.getElementById("avgRev").innerText=fmtINR(avgRevenue());
-    document.getElementById("avgProfit").innerText=fmtINR(avgProfit());
-    document.getElementById("marketsCount").innerText=state.marketsUnlocked.length;
-    document.getElementById("dayText").innerText=state.day;
-
-    renderAchievements();
-    refreshMap();
+  if(S.brand < m.reqBrand || avgRevenue() < m.reqAvgRev){
+    log(`❌ Can't unlock ${m.name}\nNeed Brand ≥ ${m.reqBrand} AND Avg Rev ≥ ₹${m.reqAvgRev}`);
+    return;
   }
 
-  function saveGame(){ localStorage.setItem("startupyodha_save", JSON.stringify(state)); log("💾 Saved!"); }
-  function loadGame(){
-    const raw=localStorage.getItem("startupyodha_save");
-    if(!raw) return false;
-    try{ Object.assign(state, JSON.parse(raw)); return true; }catch(e){ return false; }
-  }
-  function restart(){
-    localStorage.removeItem("startupyodha_save");
-    location.reload();
+  const cost = 25000 + Math.round(m.reqBrand * 450);
+  if(S.money < cost){
+    log(`💸 Need ${fmtINR(cost)} to expand.\nHave ${fmtINR(S.money)}`);
+    return;
   }
 
-  document.querySelectorAll(".state").forEach(el=>{
-    el.addEventListener("click", ()=> setSelectedMarket(el.id));
+  S.money -= cost;
+  S.marketsUnlocked.push(id);
+  S.activeMarket = id;
+
+  S.brand = clamp(S.brand + 3,0,100);
+  S.stress = clamp(S.stress - 3,0,100);
+  grantXP(80);
+  addBadge("State Expansion 🗺️");
+
+  refreshMap();
+  log(`🚀 Expanded into ${m.name}\nCost: ${fmtINR(cost)}\nBrand +3 | Stress -3`);
+  updateUI();
+}
+
+/* ===========================
+   Events (Idle Guy drama)
+=========================== */
+const eventPool = [
+  {
+    title:"Influencer DM 😭",
+    desc:"A micro-influencer wants your product/service FREE and promises “massive exposure”.",
+    choices:[
+      { t:"Give free deal 🤝", d:"Brand +2, Cash -₹4k, Stress +1", fx:()=>{ S.money-=4000; S.brand+=2; S.stress+=1; grantXP(12);} },
+      { t:"Negotiate barter 🔥", d:"Brand +1, Stress -1, XP +", fx:()=>{ S.brand+=1; S.stress-=1; grantXP(18);} },
+      { t:"Reject politely 😎", d:"Stress -2, Brand -1", fx:()=>{ S.stress-=2; S.brand-=1; grantXP(6);} },
+    ]
+  },
+  {
+    title:"GST Notice ⚠️",
+    desc:"You got a compliance reminder. Panic? Or handle calmly?",
+    choices:[
+      { t:"Hire CA immediately 📜", d:"Compliance +8, Cash -₹12k", fx:()=>{ S.money-=12000; S.compliance+=8; S.stress-=2; grantXP(15);} },
+      { t:"Ignore for now 😶", d:"Compliance -6, Stress +5", fx:()=>{ S.compliance-=6; S.stress+=5; grantXP(5);} },
+      { t:"Learn & file basics ✅", d:"Compliance +5, XP ++", fx:()=>{ S.compliance+=5; grantXP(25); S.stress-=1;} },
+    ]
+  },
+  {
+    title:"Bulk Order 😍",
+    desc:"A retailer/company wants a bulk order. Can you deliver quality + time?",
+    choices:[
+      { t:"Accept fast 🚀", d:"Cash +₹18k, Stress +4", fx:()=>{ S.money+=18000; S.stress+=4; grantXP(20); S.brand+=1;} },
+      { t:"Accept with timeline ✅", d:"Cash +₹12k, Stress +1, Rating +", fx:()=>{ S.money+=12000; S.stress+=1; S.rating=clamp(S.rating+0.08,2.6,5.0); grantXP(18);} },
+      { t:"Reject (capacity low) ❌", d:"Stress -2, Brand -1", fx:()=>{ S.stress-=2; S.brand-=1; grantXP(6);} },
+    ]
+  },
+  {
+    title:"1-Star Review 🤬",
+    desc:"Customer complained: ‘late delivery / bad service / app bug’.",
+    choices:[
+      { t:"Refund + apology 💯", d:"Brand +2, Cash -₹3k, Rating +", fx:()=>{ S.money-=3000; S.brand+=2; S.rating=clamp(S.rating+0.10,2.6,5.0); grantXP(14);} },
+      { t:"Fight in comments 😭", d:"Stress +6, Rating -", fx:()=>{ S.stress+=6; S.rating=clamp(S.rating-0.15,2.6,5.0); grantXP(5);} },
+      { t:"Fix issue + follow up ✅", d:"Compliance +2, Brand +1, XP +", fx:()=>{ S.compliance+=2; S.brand+=1; grantXP(18); S.stress-=1;} },
+    ]
+  }
+];
+
+function openRandomEvent(){
+  const ev = eventPool[Math.floor(Math.random()*eventPool.length)];
+  $("eventTitle").innerText = ev.title;
+  $("eventDesc").innerText = ev.desc;
+
+  const wrap = $("eventChoices");
+  wrap.innerHTML = "";
+
+  ev.choices.forEach((c)=>{
+    const b = document.createElement("button");
+    b.className="eventBtn";
+    b.innerHTML = `${c.t}<small>${c.d}</small>`;
+    b.onclick=()=>{
+      c.fx();
+      S.brand = clamp(S.brand,0,100);
+      S.compliance = clamp(S.compliance,0,100);
+      S.stress = clamp(S.stress,0,100);
+      S.energy = clamp(S.energy,0,100);
+      closeEvent();
+      log(`🎲 Event handled: ${ev.title}\n✅ Choice: ${c.t}`);
+      updateUI();
+    };
+    wrap.appendChild(b);
   });
 
-  document.getElementById("produceBtn").onclick=()=>produceUnits(50);
-  document.getElementById("runDayBtn").onclick=runBusinessDay;
-  document.getElementById("clearStockBtn").onclick=clearanceSale;
-  document.getElementById("unlockStateBtn").onclick=unlockSelectedMarket;
-  document.getElementById("saveBtn").onclick=saveGame;
-  document.getElementById("restartBtn").onclick=restart;
+  $("eventModal").style.display="flex";
+}
 
-  const loaded=loadGame();
-  renderChoices();
+function closeEvent(){
+  $("eventModal").style.display="none";
+}
+
+/* ===========================
+   Mode selection
+=========================== */
+function chooseMode(){
+  // Simple prompt style
+  const modal = $("eventModal");
+  $("eventTitle").innerText = "Choose Business Mode 🎯";
+  $("eventDesc").innerText = "You can play ALL modes anytime by resetting. Start with one now:";
+  const wrap = $("eventChoices");
+  wrap.innerHTML="";
+
+  const modes = [
+    {mode:"D2C", title:"🥤 D2C FMCG Brand", desc:"Inventory + marketing + distribution. Most addictive!" },
+    {mode:"SERVICE", title:"🛠️ Service Business", desc:"Skills + clients + delivery. Less stock headache." },
+    {mode:"TECH", title:"📱 Tech/App Startup", desc:"Growth + product + retention. Scale faster later." },
+  ];
+
+  modes.forEach(m=>{
+    const b=document.createElement("button");
+    b.className="eventBtn";
+    b.innerHTML = `${m.title}<small>${m.desc}</small>`;
+    b.onclick=()=>{
+      S.mode = m.mode;
+
+      // mode presets
+      if(S.mode==="D2C"){
+        S.inventory.unitCost = 35;
+        S.inventory.sellPrice = 79;
+        S.inventory.returnRate = 0.08;
+        addBadge("D2C Starter 🥤");
+      }
+      if(S.mode==="SERVICE"){
+        S.inventory.unitCost = 0;
+        S.inventory.sellPrice = 0;
+        S.inventory.returnRate = 0.0;
+        addBadge("Service Hustler 🛠️");
+      }
+      if(S.mode==="TECH"){
+        S.inventory.unitCost = 0;
+        S.inventory.sellPrice = 0;
+        S.inventory.returnRate = 0.0;
+        addBadge("Tech Builder 📱");
+      }
+
+      closeEvent();
+      log(`✅ Mode selected: ${m.title}\nNow start working + upgrading like Idle Guy!`);
+      updateUI();
+    };
+    wrap.appendChild(b);
+  });
+
+  modal.style.display="flex";
+}
+
+/* ===========================
+   Tabs
+=========================== */
+function setTab(key){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelector(`.tab[data-tab="${key}"]`).classList.add("active");
+
+  ["play","office","team","inventory","missions"].forEach(k=>{
+    document.getElementById("tab_"+k).style.display = (k===key) ? "block" : "none";
+  });
+}
+
+/* ===========================
+   UI Render
+=========================== */
+function log(txt){ $("log").innerText = txt; }
+
+function updateUI(){
+  $("money").innerText = fmtINR(S.money);
+  $("brand").innerText = clamp(S.brand,0,100);
+  $("compliance").innerText = clamp(S.compliance,0,100);
+  $("stress").innerText = clamp(S.stress,0,100);
+  $("energy").innerText = clamp(S.energy,0,100);
+
+  $("levelText").innerText = `Level ${S.level}`;
+  $("xpText").innerText = `XP ${S.xp}/${xpReq(S.level)}`;
+  $("xpBar").style.width = `${Math.min(100, (S.xp/xpReq(S.level))*100)}%`;
+
+  $("dayText").innerText = S.day;
+  $("idleText").innerText = fmtINR(baseIdleIncomePerSec());
+  $("ordersText").innerText = S.ordersToday;
+  $("ratingText").innerText = S.rating.toFixed(1);
+
+  $("modePill").innerText = "Mode: " + (S.mode ? (S.mode==="D2C"?"D2C Brand":"") : "Not Selected")
+    .replace("Mode: ", "Mode: ") +
+    (S.mode==="SERVICE" ? "Service Biz" : "") +
+    (S.mode==="TECH" ? "Tech Startup" : "");
+
+  $("officeName").innerText = S.offices[S.officeLevel].name;
+  $("officeBonus").innerText = `+${officeBonusPct()}%`;
+
+  $("salesLv").innerText = S.team.sales;
+  $("mktLv").innerText = S.team.mkt;
+  $("opsLv").innerText = S.team.ops;
+  $("legalLv").innerText = S.team.legal;
+
+  $("stockText").innerText = S.inventory.stock;
+  $("unitCost").innerText = fmtINR(S.inventory.unitCost);
+  $("sellPrice").innerText = fmtINR(S.inventory.sellPrice);
+  $("returnRate").innerText = Math.round(calcReturnRate()*100)+"%";
+
+  const margin = (S.inventory.sellPrice<=0) ? 0 : ((S.inventory.sellPrice - S.inventory.unitCost)/S.inventory.sellPrice)*100;
+  $("marginText").innerText = Math.round(margin)+"%";
+
+  renderBadges();
+  refreshMap();
+}
+
+/* ===========================
+   Save / Load
+=========================== */
+function save(){
+  localStorage.setItem("startupyodha_v5_save", JSON.stringify(S));
+  log("💾 Saved successfully!");
+}
+function load(){
+  const raw = localStorage.getItem("startupyodha_v5_save");
+  if(!raw) return false;
+  try{
+    const parsed = JSON.parse(raw);
+    S = Object.assign(defaultState(), parsed);
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+function reset(){
+  localStorage.removeItem("startupyodha_v5_save");
+  S = defaultState();
+  log("🔁 Reset done. Choose business mode again!");
   updateUI();
-  log(loaded ? "✅ Loaded your save!" : "✅ New journey started. Choose your founder decisions!");
+}
+
+/* ===========================
+   Idle income tick
+=========================== */
+setInterval(()=>{
+  const inc = baseIdleIncomePerSec();
+  if(inc <= 0) return;
+  S.money += inc;
+
+  // natural recovery over time
+  if(S.energy < 100) S.energy += 1;
+  if(S.stress > 0 && S.team.ops>0) S.stress -= 1;
+
+  // clamp
+  S.energy = clamp(S.energy,0,100);
+  S.stress = clamp(S.stress,0,100);
+
+  // tiny XP drip
+  if(S.mode) grantXP(1);
+
+  updateUI();
+}, 1000);
+
+/* ===========================
+   Wire up UI events
+=========================== */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.addEventListener("click", ()=> setTab(t.dataset.tab));
+});
+
+$("chooseModeBtn").onclick = chooseMode;
+$("workBtn").onclick = workTap;
+$("runDayBtn").onclick = runDay;
+
+$("upgradeOfficeBtn").onclick = upgradeOffice;
+$("decorateBtn").onclick = decorateOffice;
+$("chaiBtn").onclick = chaiBooster;
+$("reelsBtn").onclick = reelsBooster;
+$("weekendBtn").onclick = weekendHustle;
+
+$("hireSalesBtn").onclick = ()=>hireDept("sales");
+$("hireMktBtn").onclick = ()=>hireDept("mkt");
+$("hireOpsBtn").onclick = ()=>hireDept("ops");
+$("hireLegalBtn").onclick = ()=>hireDept("legal");
+
+$("produceBtn").onclick = ()=>produce(50);
+$("qualityBtn").onclick = improveQuality;
+$("clearanceBtn").onclick = clearanceSale;
+
+$("missionValidateBtn").onclick = mValidate;
+$("missionMsmeBtn").onclick = mMsme;
+$("missionPricingBtn").onclick = mPricing;
+$("missionInstaBtn").onclick = mInsta;
+
+$("unlockBtn").onclick = unlockMarket;
+$("forceEventBtn").onclick = openRandomEvent;
+
+$("closeEventBtn").onclick = closeEvent;
+
+$("saveBtn").onclick = save;
+$("saveBtn2").onclick = save;
+$("resetBtn").onclick = reset;
+$("resetBtn2").onclick = reset;
+
+document.querySelectorAll(".state").forEach(el=>{
+  el.addEventListener("click", ()=> selectMarket(el.id));
+});
+
+/* ===========================
+   Boot
+=========================== */
+const loaded = load();
+updateUI();
+log(loaded ? "✅ Loaded your V5 save! Keep scaling 🚀" : "✅ Welcome to V5! Choose your business mode 🎯");
 </script>
 </body>
 </html>
